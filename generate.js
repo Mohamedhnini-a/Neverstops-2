@@ -8,42 +8,32 @@ const sourceUrls = [
     "https://github.com/svinakraft-maker/FlareFeed/raw/refs/heads/main/public/trojan.txt",
     "https://github.com/svinakraft-maker/FlareFeed/raw/refs/heads/main/public/vless.txt",
     "https://github.com/svinakraft-maker/FlareFeed/raw/refs/heads/main/public/vmess.txt",
-    
-    "https://github.com/svinakraft-maker/FlareFeed/raw/refs/heads/main/public/trojan.txt",
     "https://github.com/Argh94/V2RayAutoConfig/raw/refs/heads/main/configs/Trojan.txt",
-    
     "https://github.com/Argh94/V2RayAutoConfig/raw/refs/heads/main/configs/Vless.txt",
     "https://github.com/Argh94/V2RayAutoConfig/raw/refs/heads/main/configs/Vmess.txt",
     "https://github.com/CNT-Cafe/Public-Configs/raw/refs/heads/main/%E2%9C%A7%20Public%20Configs",
     "https://github.com/alireza786786/Free-V2ray-Configs/raw/refs/heads/main/servers/trojan_servers.txt",
-     "https://github.com/svinakraft-maker/FlareFeed/raw/refs/heads/main/public/trojan.txt",
-     "https://github.com/svinakraft-maker/FlareFeed/raw/refs/heads/main/public/vless.txt",
-     "https://github.com/svinakraft-maker/FlareFeed/raw/refs/heads/main/public/vmess.txt",
-    
-     "https://github.com/MustafaBaqer/VestraNet-Nodes/raw/refs/heads/main/subscriptions/mix-normal.txt",
-     "https://github.com/VOID-Anonymity/V.O.I.D-VPN_Bypass/raw/refs/heads/main/url_work.txt",
-     
-     "https://github.com/YawStar/Proxy-Hunter/raw/refs/heads/main/configs/proxy_configs_tested.txt",
-     "https://github.com/Mohamedhnini-a/testeur-2/raw/refs/heads/main/working_configs.txt",
-     "https://github.com/0xRadikal/Free-v2ray-Configs/raw/refs/heads/main/all/configs.txt",
-     "https://github.com/kort0881/vpn-vless-configs-russia/raw/refs/heads/main/data/githubmirror/ru-sni/trojan.txt",
-     "https://github.com/kort0881/vpn-vless-configs-russia/raw/refs/heads/main/data/githubmirror/ru-sni/vless.txt",
-     "https://github.com/asgharkapk/Sub-Config-Extractor/raw/refs/heads/main/output_configs/mixed/10ium/HiN-VPN/subscription/hiddify/trojan.yaml",
-     "https://github.com/asgharkapk/Sub-Config-Extractor/raw/refs/heads/main/output_configs/mixed/10ium/HiN-VPN/subscription/hiddify/vmess.yaml",
-     "https://github.com/asgharkapk/Sub-Config-Extractor/raw/refs/heads/main/output_configs/mixed/AzadNet/-t.me.yaml",
-     "https://github.com/roosterkid/openproxylist/raw/refs/heads/main/V2RAY_RAW.txt",
-     "https://github.com/SoliSpirit/SolVPN/raw/refs/heads/main/Protocols/trojan.txt",
-     "https://github.com/SoliSpirit/SolVPN/raw/refs/heads/main/Protocols/vmess.txt",
-     "https://github.com/YawStar/Proxy-Hunter/raw/refs/heads/main/configs/proxy_configs_tested.txt",
-     "https://github.com/chaishpish/free_server_v2ray/raw/refs/heads/main/@TFMTProto",
-     "https://github.com/lm705/vair/raw/refs/heads/main/vless_alive.txt",
-     "https://github.com/SoliSpirit/SolVPN/raw/refs/heads/main/Protocols/vless.txt",
-     
-     
+    "https://github.com/MustafaBaqer/VestraNet-Nodes/raw/refs/heads/main/subscriptions/mix-normal.txt",
+    "https://github.com/VOID-Anonymity/V.O.I.D-VPN_Bypass/raw/refs/heads/main/url_work.txt",
+    "https://github.com/YawStar/Proxy-Hunter/raw/refs/heads/main/configs/proxy_configs_tested.txt",
+    "https://github.com/Mohamedhnini-a/testeur-2/raw/refs/heads/main/working_configs.txt",
+    "https://github.com/0xRadikal/Free-v2ray-Configs/raw/refs/heads/main/all/configs.txt",
+    "https://github.com/kort0881/vpn-vless-configs-russia/raw/refs/heads/main/data/githubmirror/ru-sni/trojan.txt",
+    "https://github.com/kort0881/vpn-vless-configs-russia/raw/refs/heads/main/data/githubmirror/ru-sni/vless.txt",
+    "https://github.com/asgharkapk/Sub-Config-Extractor/raw/refs/heads/main/output_configs/mixed/10ium/HiN-VPN/subscription/hiddify/trojan.yaml",
+    "https://github.com/asgharkapk/Sub-Config-Extractor/raw/refs/heads/main/output_configs/mixed/10ium/HiN-VPN/subscription/hiddify/vmess.yaml",
+    "https://github.com/asgharkapk/Sub-Config-Extractor/raw/refs/heads/main/output_configs/mixed/AzadNet/-t.me.yaml",
+    "https://github.com/roosterkid/openproxylist/raw/refs/heads/main/V2RAY_RAW.txt",
+    "https://github.com/SoliSpirit/SolVPN/raw/refs/heads/main/Protocols/trojan.txt",
+    "https://github.com/SoliSpirit/SolVPN/raw/refs/heads/main/Protocols/vmess.txt",
+    "https://github.com/chaishpish/free_server_v2ray/raw/refs/heads/main/@TFMTProto",
+    "https://github.com/lm705/vair/raw/refs/heads/main/vless_alive.txt",
+    "https://github.com/SoliSpirit/SolVPN/raw/refs/heads/main/Protocols/vless.txt"
 ];
 
+const TARGET_IP = "104.18.37.127"; // الـ IP اللي بغيتي
 const FETCH_TIMEOUT_MS = 30_000;
-const CONCURRENCY_LIMIT = 30;
+const CONCURRENCY_LIMIT = 10; // ✅ نقصتها باش ماتجلبش كلشي مرة وحدة وتتبان مشبوهة
 
 function timeoutSignal(ms) {
   if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
@@ -69,15 +59,10 @@ function decodeIfBase64(text) {
 
     if (!isPrintableText(decoded)) return text;
 
-    if (
-      decoded.includes('vless://') ||
-      decoded.includes('trojan://') ||
-      decoded.includes('vmess://')
-    ) {
+    if (decoded.includes('vless://') || decoded.includes('trojan://') || decoded.includes('vmess://')) {
       return decoded;
     }
   } catch (_) {}
-
   return text;
 }
 
@@ -106,16 +91,10 @@ async function fetchWithLimit(urls, limit) {
           signal: timeoutSignal(FETCH_TIMEOUT_MS),
         })
           .then((res) => {
-            if (!res.ok) {
-              console.warn(`[FAIL ${res.status}] ${url}`);
-              return '';
-            }
+            if (!res.ok) return '';
             return res.text();
           })
-          .catch((err) => {
-            console.warn(`[ERR] ${url} — ${err?.message ?? String(err)}`);
-            return '';
-          })
+          .catch(() => '')
       )
     );
     results.push(...batchResults);
@@ -125,32 +104,18 @@ async function fetchWithLimit(urls, limit) {
 
 async function main() {
   const results = await fetchWithLimit(sourceUrls, CONCURRENCY_LIMIT);
+  const texts = results.filter((r) => r.status === 'fulfilled' && r.value).map((r) => r.value);
 
-  const texts = results
-    .filter((r) => r.status === 'fulfilled' && r.value)
-    .map((r) => r.value);
-
-  if (texts.length === 0) {
-    console.error('⚠️ All sources failed to fetch.');
-  }
+  if (texts.length === 0) console.error('⚠️ All sources failed to fetch.');
 
   const filteredConfigs = [];
-  
-  // ============================================================
-  // Sets ديال الفلترة (Dedupe)
-  // ============================================================
   const seenVless = new Set();
   const seenVmess = new Set();
   const seenTrojan = new Set();
 
   for (const text of texts) {
     let decodedText = text;
-
-    if (
-      !text.includes('vless://') &&
-      !text.includes('trojan://') &&
-      !text.includes('vmess://')
-    ) {
+    if (!text.includes('vless://') && !text.includes('trojan://') && !text.includes('vmess://')) {
       decodedText = decodeIfBase64(text);
     }
 
@@ -161,7 +126,7 @@ async function main() {
       if (!line) continue;
 
       // ==========================================
-      // 1. VMess
+      // 1. VMess (XHTTP + TLS + 443 + IP Change)
       // ==========================================
       if (line.startsWith('vmess://')) {
         try {
@@ -172,23 +137,26 @@ async function main() {
 
           const config = JSON.parse(jsonStr);
 
+          // الفلترة: غير xhttp و tls و 443
           if (
-            String(config.net || '').toLowerCase() !== 'ws' ||
+            String(config.net || '').toLowerCase() !== 'xhttp' ||
             String(config.tls || '').toLowerCase() !== 'tls' ||
             parseInt(config.port, 10) !== 443
-          ) {
-            continue;
-          }
+          ) continue;
 
-          // ✅ فلترة التكرار حسب الـ ID فقط
           const vmessId = String(config.id || '').toLowerCase().trim();
           if (!vmessId || seenVmess.has(vmessId)) continue;
           seenVmess.add(vmessId);
 
-          const server = String(config.add || '').toLowerCase().trim();
-          if (!server) continue;
+          // الحفاظ على الدومين الأصلي للـ SNI/Host
+          const originalHost = String(config.host || config.sni || '').trim();
+          if (!originalHost) continue;
 
-          // 🔵 كنحافظو على الـ host الأصلي كيفما هو (بلا تبديل)
+          // تبديل الـ IP
+          config.add = TARGET_IP;
+          config.port = 443;
+          config.host = originalHost; // خلي الدومين الأصلي
+          config.sni = originalHost;  // خلي الدومين الأصلي
 
           filteredConfigs.push('vmess://' + b64EncodeUtf8(JSON.stringify(config)));
         } catch (_) {}
@@ -196,46 +164,46 @@ async function main() {
       }
 
       // ==========================================
-      // 2. VLESS / Trojan
+      // 2. VLESS / Trojan (XHTTP + TLS + 443 + IP Change)
       // ==========================================
       const cleanLine = line.split('#')[0].trim();
-      if (
-        !cleanLine.startsWith('vless://') &&
-        !cleanLine.startsWith('trojan://')
-      ) {
-        continue;
-      }
+      if (!cleanLine.startsWith('vless://') && !cleanLine.startsWith('trojan://')) continue;
 
       try {
         const url = new URL(cleanLine);
         const protocol = url.protocol.replace(':', '').toLowerCase();
-        const port = url.port === '' ? 443 : parseInt(url.port, 10);
-
+        
+        // الفلترة: غير xhttp و tls و 443
         if (
-          (protocol !== 'vless' && protocol !== 'trojan') ||
-          url.searchParams.get('type') !== 'ws' ||
+          url.searchParams.get('type') !== 'xhttp' ||
           url.searchParams.get('security') !== 'tls' ||
-          port !== 443
-        ) {
-          continue;
-        }
+          (url.port !== '' && parseInt(url.port, 10) !== 443)
+        ) continue;
 
         const username = url.username.toLowerCase().trim();
         if (!username) continue;
 
-        // ✅ فلترة VLESS حسب الـ UUID فقط
         if (protocol === 'vless') {
           if (seenVless.has(username)) continue;
           seenVless.add(username);
         }
-
-        // ✅ فلترة Trojan حسب الـ Password فقط
         if (protocol === 'trojan') {
           if (seenTrojan.has(username)) continue;
           seenTrojan.add(username);
         }
 
-        // 🔵 كنحافظو على الـ hostname الأصلي كيفما هو (بلا تبديل)
+        // الحفاظ على الدومين الأصلي للـ SNI/Host
+        const originalHost = url.searchParams.get('host') || url.searchParams.get('sni') || url.hostname;
+        
+        // تبديل الـ IP
+        url.hostname = TARGET_IP;
+        url.port = '443';
+        
+        // تحديث باراميترز host و sni باش يبقاو الدومين الأصلي
+        url.searchParams.set('host', originalHost);
+        if (!url.searchParams.has('sni')) {
+          url.searchParams.set('sni', originalHost);
+        }
 
         let finalConfig = url.toString();
         const originalRemark = line.split('#')[1];
@@ -250,10 +218,7 @@ async function main() {
     console.error('⚠️ No configs found! All sources failed or filter too strict.');
     try {
       const old = await fs.readFile('sub.txt', 'utf8');
-      if (old.trim().length > 0) {
-        console.warn('ℹ️ Keeping existing sub.txt to avoid wiping the subscription.');
-        return;
-      }
+      if (old.trim().length > 0) return; // الحفاظ على الملف القديم إلا ما لقا والو
     } catch (_) {}
     process.exit(1);
   }
